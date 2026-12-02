@@ -1,33 +1,31 @@
 # ESP07-based-6-channel-esp-now-appliance-controller
-The project is baswewd on solution of a problem that is controlling appliance via wireless switch which looks like a normal switch board but can be attached to any wall
-
-# ESP32 Wireless Appliance Control System
 
 ## Project Overview
 
-The ESP32 Wireless Appliance Controller is a microcontroller-based system designed to remotely control multiple electrical appliances using wireless communication.
+This project is designed to solve a common problem: controlling household electrical appliances wirelessly using a switchboard that looks and functions like a conventional wall-mounted switchboard.
 
-The system consists of two independent units: a wireless transmitter built around an ESP32-C3 SuperMini and a receiver unit built around an ESP32 development board with six relay channels.
+The system allows users to install a wireless switch panel anywhere on a wall without requiring physical control wiring between the switches and the appliance control unit.
 
-The transmitter sends wireless commands over Wi-Fi to the receiver, which processes the commands and switches the corresponding relays ON or OFF. This allows users to control appliances such as lights, fans, and other electrical devices without requiring physical switches or wired control connections between the transmitter and receiver.
+The project consists of two independent units: a battery-powered wireless transmitter built around an ESP-07 module and a receiver unit built around another ESP-07 module with six relay channels.
+
+The transmitter sends wireless commands to the receiver, which processes the commands and controls the corresponding relay channels to switch appliances ON or OFF.
 
 ## System Architecture
 
-The project is divided into two main units:
+### 1. Transmitter Unit – ESP-07
 
-### 1. Transmitter Unit – ESP32-C3 SuperMini
+- ESP-07 ESP8266 Wi-Fi module.
+- Physical push-button switches arranged like a conventional switchboard.
+- Wireless communication with the receiver.
+- Sends ON/OFF commands for individual appliances.
+- Battery-powered operation.
+- Deep-sleep functionality for power optimization.
+- LED status indication.
+- Compact design suitable for wall mounting.
 
-- ESP32-C3 SuperMini microcontroller.
-- Physical home switch for appliance control.
-- Wi-Fi-based wireless communication.
-- Sends ON/OFF commands to the receiver.
-- Compact and low-power hardware design.
-- battery powered and deep sleep mode.
-- led for status
+### 2. Receiver Unit – ESP-07
 
-### 2. Receiver Unit – ESP32 Development Board
-
-- ESP32 development board.
+- ESP-07 ESP8266 Wi-Fi module.
 - Six-channel relay module.
 - Receives wireless commands from the transmitter.
 - Processes commands and controls individual relay channels.
@@ -36,85 +34,93 @@ The project is divided into two main units:
 ## Key Features
 
 - **6-Channel Appliance Control:** Independently control six electrical appliances.
-- **Wireless Communication:** Commands are transmitted over Wi-Fi.
+- **Wireless Communication:** Communicate between transmitter and receiver using Wi-Fi.
+- **Wall-Mountable Wireless Switchboard:** Install the switch panel anywhere without running control wires.
+- **Battery-Powered Transmitter:** Designed for portable, battery-powered operation.
+- **Low-Power Design:** Uses ESP8266 deep-sleep capabilities.
 - **Two-Microcontroller Architecture:** Separate transmitter and receiver units.
-- **Remote Switching:** Control appliances without direct wired connections between the control unit and relay unit.
-- **Multiple Appliance Support:** Suitable for lights, fans, and other electrical loads.
-- **Expandable Architecture:** Additional control channels and features can be integrated.
-- **Compact Transmitter:** ESP32-C3 SuperMini provides a small hardware footprint.
+- **Multiple Appliance Support:** Suitable for lights, fans, and other electrical devices.
+- **Expandable Architecture:** Additional wireless switches and control channels can be integrated.
 
 ## Hardware Components
 
 | Component | Purpose |
 |---|---|
-| ESP32 Development Board | Main receiver controller |
-| ESP32-C3 SuperMini | Wireless transmitter |
+| ESP-07 ESP8266 | Wireless transmitter |
+| ESP-07 ESP8266 | Receiver controller |
 | 6-Channel Relay Module | Appliance switching |
-| Push Buttons | Manual ON/OFF commands |
-| Power Supply | System power |
+| Push Buttons | Manual appliance control |
+| Battery | Transmitter power supply |
+| Power Supply | Receiver power supply |
+| LED | Status indication |
 
 ## Working Principle
 
-1. The ESP32-C3 SuperMini reads the user's switch input.
+1. The ESP-07 transmitter monitors the physical switch inputs.
 2. When a switch is pressed, the transmitter generates the corresponding appliance control command.
-3. The command is transmitted wirelessly over Wi-Fi.
-4. The receiver ESP32 receives and processes the command.
+3. The command is transmitted wirelessly to the receiver.
+4. The receiver ESP-07 processes the incoming command.
 5. The corresponding relay channel is activated or deactivated.
 6. The connected appliance turns ON or OFF.
 
 ## Communication
 
-The system uses Wi-Fi communication between the ESP32-C3 transmitter and ESP32 receiver.
-it will use esp-now protocol
+The system uses wireless Wi-Fi communication between two ESP-07 ESP8266 modules.
 
-The wireless architecture eliminates the need for physical control wiring between the transmitter and receiver, making the system suitable for distributed appliance control and additionall the switch board can be attached to wall acting as real switch board.
+Since ESP8266 does not natively support ESP-NOW, the wireless communication implementation must use a compatible protocol such as UDP or a custom connectionless Wi-Fi protocol.
+
+The wireless architecture eliminates the need for physical control wiring between the switchboard and relay controller.
 
 ## Technologies Used
 
-- ESP32
-- ESP32-C3 SuperMini
+- ESP-07 (ESP8266)
 - Embedded C/C++
 - Arduino IDE
 - Wi-Fi communication
 - GPIO interfacing
 - Relay-based switching
+- Deep-sleep power management
 - Wireless control systems
 
 ## Applications
 
 - Smart home automation
 - Wireless lighting control
-- Fan speed-independent ON/OFF control
+- Fan ON/OFF control
 - Electrical appliance automation
-- Wireless switch panels
-- DIY IoT projects
+- Wireless wall-mounted switchboards
+- Battery-powered wireless switches
+- DIY home automation projects
 
 ## Future Improvements
 
-- Mobile application control
 - Two-way communication and relay status feedback
-- Wi-Fi signal loss detection
-- Automatic reconnection
+- Low-battery detection
+- Wireless switch pairing
+- Multiple transmitter support
 - Appliance scheduling and timers
 - Power consumption monitoring
-- Over-the-air (OTA) firmware updates
-- Encrypted communication and authentication
+- Mobile application integration
+- Secure wireless communication
 
 ## Project Specifications
 
 | Parameter | Description |
 |---|---|
 | Architecture | Transmitter–Receiver |
-| Transmitter | ESP32-C3 SuperMini |
-| Receiver | ESP32 Development Board |
+| Transmitter | ESP-07 (ESP8266) |
+| Receiver | ESP-07 (ESP8266) |
 | Switching Channels | 6 |
-| Communication | Wi-Fi | esp-now]
+| Communication | Wi-Fi (UDP/custom protocol) |
 | Output Control | 6-channel relay module |
 | Control Type | Wireless ON/OFF |
+| Transmitter Power | Battery |
+| Power Optimization | Deep Sleep |
 | Development Environment | Arduino IDE |
 | Programming Language | C/C++ |
 
 ---
 
-**Project Category:** Embedded Systems / IoT / Home Automation  
-**Controller Architecture:** Dual-Microcontroller Wireless System
+**Project Category:** Embedded Systems / Wireless Home Automation
+
+**Controller Architecture:** Dual ESP8266 Wireless System
